@@ -17,3 +17,14 @@ jobs:
         run: |
           ./mac/build/sredit > usage.txt 2>&1 || true
           grep -q "sredit check" usage.txt
+      - name: Package the app and sredit
+        run: |
+          cd mac/build
+          ditto -c -k --keepParent "Saints Reborn Save Editor.app" SaintsRebornSaveEditor-mac.zip
+          cp sredit sredit-mac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-release
+          path: |
+            mac/build/SaintsRebornSaveEditor-mac.zip
+            mac/build/sredit-mac
