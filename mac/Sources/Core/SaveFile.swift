@@ -181,7 +181,8 @@ final class SinglePlayerSave {
 
     /// Another car like this one, with the next free number.
     func duplicateVehicle(at index: Int) {
-        guard vehicles.indices.contains(index) else { return }
+        // The garage holds 128: one more and the list no longer reads back.
+        guard vehicles.indices.contains(index), vehicles.count < 128 else { return }
         var v = vehicles[index]
         v.id = u32(Self.nextVehicleAt)
         setU32(Self.nextVehicleAt, v.id + 1)

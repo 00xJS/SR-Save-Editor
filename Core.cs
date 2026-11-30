@@ -1257,10 +1257,11 @@ namespace MpCharacterEditor
             Be.Put(data, Stash[index].FlagAt, unlocked ? old | UnlockedFlag : old & ~UnlockedFlag);
         }
 
-        // Another car like this one, with the next free number.
+        // Another car like this one, with the next free number. The garage holds 128: one more and
+        // the list no longer reads back (here or in the checker), and the next save would empty it.
         public void DuplicateVehicle(int index)
         {
-            if (index < 0 || index >= Vehicles.Count) return;
+            if (index < 0 || index >= Vehicles.Count || Vehicles.Count >= 128) return;
             GarageVehicle v = Vehicles[index].Copy();
             v.Id = U32(NextVehicleAt);
             Be.Put(data, NextVehicleAt, v.Id + 1);
